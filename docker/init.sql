@@ -1,0 +1,1 @@
+CREATE SCHEMA local_events AUTHORIZATION bank;
