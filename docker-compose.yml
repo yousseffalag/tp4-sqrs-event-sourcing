@@ -31,6 +31,23 @@ services:
       postgres:
         condition: service_healthy
 
+  axonserver:
+    image: axoniq/axonserver@sha256:57b6ad30353cc0df1612d6a30be03a1df85b4b49b5f2feee218a70d1cb7794c2
+    hostname: tp4-axon
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+      AXONIQ_AXONSERVER_HOSTNAME: localhost
+    ports:
+      - "127.0.0.1:8024:8024"
+      - "127.0.0.1:8124:8124"
+    volumes:
+      - axon-data:/axonserver/data
+      - axon-events:/axonserver/events
+      - axon-config:/axonserver/config
+
 volumes:
+  axon-data:
+  axon-events:
+  axon-config:
   postgres-data:
   pgadmin-data:
