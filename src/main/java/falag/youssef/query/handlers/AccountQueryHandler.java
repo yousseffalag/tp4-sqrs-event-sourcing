@@ -21,6 +21,11 @@ public class AccountQueryHandler {
     private final AccountOperationRepository operations;
 
     @QueryHandler
+    public Boolean handle(WatchAccountQuery query) {
+        return accounts.existsById(query.accountId());
+    }
+
+    @QueryHandler
     public List<AccountView> handle(GetAllAccountsQuery query) {
         return accounts.findAll(Sort.by("id")).stream().map(AccountView::from).toList();
     }

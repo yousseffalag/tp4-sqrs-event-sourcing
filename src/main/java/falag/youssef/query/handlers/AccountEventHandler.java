@@ -2,6 +2,8 @@ package falag.youssef.query.handlers;
 
 import falag.youssef.domain.AccountStatus;
 import falag.youssef.events.*;
+import falag.youssef.query.dto.OperationView;
+import falag.youssef.query.queries.WatchAccountQuery;
 import falag.youssef.query.model.Account;
 import falag.youssef.query.model.AccountOperation;
 import falag.youssef.query.model.OperationType;
@@ -11,6 +13,8 @@ import lombok.RequiredArgsConstructor;
 import org.axonframework.config.ProcessingGroup;
 import org.axonframework.eventhandling.DomainEventMessage;
 import org.axonframework.eventhandling.EventHandler;
+import org.axonframework.eventhandling.ReplayToken;
+import org.axonframework.queryhandling.QueryUpdateEmitter;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +28,7 @@ import java.util.UUID;
 public class AccountEventHandler {
     private final AccountRepository accounts;
     private final AccountOperationRepository operations;
+    private final QueryUpdateEmitter updates;
 
     @EventHandler
     public void on(AccountCreatedEvent event) {
@@ -56,5 +61,8 @@ public class AccountEventHandler {
         AccountOperation operation = new AccountOperation(message.getIdentifier(), account,
                 message.getSequenceNumber(), message.getTimestamp(), type, amount);
         operations.save(operation);
+        if (!ReplayToken.isReplay(message)) {
+            updates.emit(WatchAccountQuery.class, query -> id.equals(query.accountId()), OperationView.from(operation));
+        }
     }
 }
