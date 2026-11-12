@@ -1,12 +1,12 @@
 package falag.youssef.query.controllers;
 
+import falag.youssef.query.dto.AccountList;
 import falag.youssef.query.dto.AccountStatement;
 import falag.youssef.query.dto.AccountView;
 import falag.youssef.query.queries.GetAccountStatementQuery;
 import falag.youssef.query.queries.GetAllAccountsQuery;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.axonframework.messaging.responsetypes.ResponseTypes;
 import org.axonframework.queryhandling.QueryGateway;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,7 +24,7 @@ public class AccountQueryController {
 
     @GetMapping("/accounts")
     public CompletableFuture<List<AccountView>> accounts() {
-        return queries.query(new GetAllAccountsQuery(), ResponseTypes.multipleInstancesOf(AccountView.class));
+        return queries.query(new GetAllAccountsQuery(), AccountList.class).thenApply(AccountList::accounts);
     }
 
     @GetMapping("/account/{id}/statement")

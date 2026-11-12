@@ -11,8 +11,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-
 @Component
 @RequiredArgsConstructor
 @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -26,8 +24,8 @@ public class AccountQueryHandler {
     }
 
     @QueryHandler
-    public List<AccountView> handle(GetAllAccountsQuery query) {
-        return accounts.findAll(Sort.by("id")).stream().map(AccountView::from).toList();
+    public AccountList handle(GetAllAccountsQuery query) {
+        return new AccountList(accounts.findAll(Sort.by("id")).stream().map(AccountView::from).toList());
     }
 
     @QueryHandler
