@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relevé de compte · Registre bancaire</title>
+  <link rel="stylesheet" href="/ledger.css">
+  <script src="/ledger.js" defer></script>
+</head>
+<body>
+  <header><div class="bar"><strong><span class="mark" aria-hidden="true">≋</span> Registre bancaire</strong>
+    <a href="/swagger-ui/index.html">Explorer l’API <span aria-hidden="true">↗</span></a></div></header>
+  <main>
+    <div class="heading"><h1>Relevé de compte</h1><button id="refresh">Actualiser</button></div>
+    <p id="notice" role="status">Chargement des comptes…</p>
+    <section id="ledger" hidden>
+      <div class="summary">
+        <div><p class="label">Solde disponible</p><div class="balance"><span id="balance"></span> <small id="currency"></small></div>
+          <p class="account-status" id="status"></p></div>
+        <div class="picker"><label for="accounts">Compte consulté</label><select id="accounts"></select></div>
+      </div>
+      <div class="section-heading"><h2>Opérations</h2><span id="connection" role="status">Connexion…</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Séquence</th><th>Horodatage</th><th>Opération</th><th>Montant</th><th>Solde après opération</th></tr></thead>
+        <tbody id="entries"></tbody>
+      </table></div>
+      <p id="empty" hidden>Aucun crédit ou débit enregistré.</p>
+      <p id="live" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
